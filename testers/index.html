@@ -81,7 +81,7 @@ document.getElementById("tp-send").addEventListener("click",function(){j("/api/m
 document.getElementById("tp-gsend").addEventListener("click",function(){j("/api/messages/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({kind:"group",text:document.getElementById("tp-gtext").value})}).then(function(r){document.getElementById("tp-gsend-msg").textContent=r.ok?"Sent.":(r.error||"Failed");if(r.ok)load();});});
 document.getElementById("tp-msend").addEventListener("click",function(){j("/api/mail/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({to:document.getElementById("tp-mto").value,subject:document.getElementById("tp-msubj").value,text:document.getElementById("tp-mtext").value})}).then(function(r){document.getElementById("tp-msend-msg").textContent=r.ok?"Sent.":(r.error||"Failed");if(r.ok)load();});});
 </script>
-<p class="note">New here? Join through the official tester sign-up, then sign in above to open your profile door.</p>
+<p class="note">New here? <a href="https://docs.google.com/forms/d/e/1FAIpQLSd6AOhB4ueXtZJ-wy-IOp_ifnB-iCAObQdZgSHtMuzTZ48ikQ/viewform">Join through the official tester sign-up</a>, then sign in above to open your profile door.</p>
   </main>
 </body>
 </html>
