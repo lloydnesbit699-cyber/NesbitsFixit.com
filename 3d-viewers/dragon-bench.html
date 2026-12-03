@@ -59,10 +59,12 @@ ground.rotation.x = -Math.PI/2; scene.add(ground);
 const mixers = [];
 const actions = [];
 const loader = new GLTFLoader();
-const jobs = [
-  {url:'aetherion-dragon1-viewer.html', x:-1.6, name:'Dragon 1'},
-  {url:'dragon2-viewer.html', x:1.6, name:'Dragon 2'}
-];
+let jobs = [];
+fetch('viewers.json').then(r=>r.json()).then(data=>{
+  jobs = data.verified.filter(v=>v.kind==='dragon').map((v,i)=>({url:v.viewer.split('/').pop(), x:(i-(data.verified.filter(x=>x.kind==='dragon').length-1)/2)*3.2, name:v.name}));
+  startJobs();
+}).catch(()=>{ status.textContent='Could not load the verified list.'; });
+function startJobs(){
 function b64ToBuffer(s){
   const bin = atob(s.replace(/\s+/g,''));
   const bytes = new Uint8Array(bin.length);
@@ -94,6 +96,7 @@ for (const job of jobs) {
     status.textContent = loaded === jobs.length ? 'Both dragons loaded. Drag to spin, pinch to zoom.' : job.name + ' loaded…';
     }, err => { status.textContent = 'Could not load ' + job.name + '.'; });
   }).catch(()=>{ status.textContent = 'Could not fetch ' + job.name + '.'; });
+}
 }
 document.querySelectorAll('[data-anim]').forEach(btn=>{
   btn.addEventListener('click', ()=>{
