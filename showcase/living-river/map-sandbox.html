@@ -218,7 +218,7 @@ function fitCamera(){
  camera.far=Math.max(320,dist*4);camera.updateProjectionMatrix();
  fogNear=dist*.9;fogFar=dist*2.6;
  scene.fog.near=viewMode==='cinematic'?fogNear:fogNear*1.6;scene.fog.far=viewMode==='cinematic'?fogFar:fogFar*1.5;
- orbitMin=Math.max(18,dist*.25);orbitMax=dist*1.6;
+ orbitMin=.5;orbitMax=Infinity;
 }
 function initScene(){
  scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc9d8);scene.fog=new THREE.Fog(0xb4c9bd,78,190);
@@ -341,19 +341,32 @@ function makeBeaverRig(c){
 function setupOrbit(){
  let pointers=new Map(),lastX=0,lastY=0,pinchDist=0,dragAnimal=false;
  const el=renderer.domElement;
- function pinchZoom(){ // Two fingers: spread to zoom in, pinch to zoom out.
+ function zoomBy(factor){ // Zoom travels through the world: camera and focus move along the facing line.
+  let off=camera.position.clone().sub(cameraTarget);
+  let radius=Math.max(off.length(),.5);
+  let facing=cameraTarget.clone().sub(camera.position).normalize();
+  let travel=radius*(1-factor)*1.35;
+  cameraTarget.addScaledVector(facing,travel);
+  let nextRadius=Math.max(radius*factor,.5);
+  camera.position.copy(cameraTarget).add(off.normalize().multiplyScalar(nextRadius));
+  camera.far=Math.max(320,nextRadius*6+600);camera.updateProjectionMatrix();
+  fogNear=Math.max(20,nextRadius*.9);fogFar=Math.max(260,nextRadius*3.2+300);
+  scene.fog.near=viewMode==='cinematic'?fogNear:fogNear*1.6;scene.fog.far=viewMode==='cinematic'?fogFar:fogFar*1.5;
+  camera.lookAt(cameraTarget);
+ }
+ function pinchZoom(){ // Two fingers: spread to move in, pinch to move back out.
   if(pointers.size<2)return;
   const pts=[...pointers.values()];
   const d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
-  if(pinchDist>0){let off=camera.position.clone().sub(cameraTarget).multiplyScalar(pinchDist/d);off.clampLength(orbitMin,orbitMax);camera.position.copy(cameraTarget).add(off);camera.lookAt(cameraTarget);}
+  if(pinchDist>0&&d>0)zoomBy(pinchDist/d);
   pinchDist=d;
  }
  el.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});el.setPointerCapture(e.pointerId);if(pointers.size===2){pinchDist=0;pinchZoom();}else{lastX=e.clientX;lastY=e.clientY;}});
- el.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size>=2){pinchZoom();return;}let dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;let offset=camera.position.clone().sub(cameraTarget);let sph=new THREE.Spherical().setFromVector3(offset);sph.theta-=dx*.005;sph.phi=clamp(sph.phi+dy*.005,.18,1.42);sph.radius=clamp(sph.radius,orbitMin,orbitMax);camera.position.copy(cameraTarget).add(new THREE.Vector3().setFromSpherical(sph));camera.lookAt(cameraTarget);});
+ el.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size>=2){pinchZoom();return;}let dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;let offset=camera.position.clone().sub(cameraTarget);let sph=new THREE.Spherical().setFromVector3(offset);sph.theta-=dx*.005;sph.phi=clamp(sph.phi+dy*.005,.18,1.42);sph.radius=Math.max(sph.radius,.5);camera.position.copy(cameraTarget).add(new THREE.Vector3().setFromSpherical(sph));camera.lookAt(cameraTarget);});
  function endPointer(e){pointers.delete(e.pointerId);if(pointers.size===1){const p=[...pointers.values()][0];lastX=p.x;lastY=p.y;}if(pointers.size<2)pinchDist=0;}
  el.addEventListener('pointerup',endPointer);
  el.addEventListener('pointercancel',endPointer);
- el.addEventListener('wheel',e=>{e.preventDefault();let off=camera.position.clone().sub(cameraTarget).multiplyScalar(e.deltaY>0?1.08:.92);off.clampLength(orbitMin,orbitMax);camera.position.copy(cameraTarget).add(off);camera.lookAt(cameraTarget);},{passive:false});
+ el.addEventListener('wheel',e=>{e.preventDefault();zoomBy(e.deltaY>0?1.08:.92);},{passive:false});
 }
 function sample(arr,x,y){return arr[at(clamp(Math.round(x),1,NX-2),clamp(Math.round(y),1,NY-2))];}
 function fluxX(i,j){ // Rusanov flux for U=[h,hu,hv]
