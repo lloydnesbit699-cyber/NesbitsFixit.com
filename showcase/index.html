@@ -136,16 +136,17 @@
   <div class="section">
     <div class="section-head slate">Verified Viewers</div>
     <p class="section-desc">Precision-lane proof pieces &mdash; measured, viewer-checked, ready for the games.</p>
-    <div class="grid">
-      <a class="pill" href="/3d-viewers/tree-viewer.html">
-        <b>Tree viewer</b>
-        <span>The first hero proof, swaying in the breeze.</span>
-      </a>
-      <a class="pill" href="/3d-viewers/door-viewer.html">
-        <b>Door viewer</b>
-        <span>The dungeon door, swinging on its hinge.</span>
-      </a>
-    </div>
+    <div class="grid" id="verified-grid"></div>
+    <script>
+      fetch('/3d-viewers/viewers.json').then(r=>r.json()).then(data=>{
+        const grid=document.getElementById('verified-grid');
+        for(const v of data.verified){
+          const a=document.createElement('a');a.className='pill';a.href=v.viewer;
+          a.innerHTML='<b></b><span></span>';a.querySelector('b').textContent=v.name;a.querySelector('span').textContent=v.note;
+          grid.appendChild(a);
+        }
+      }).catch(()=>{});
+    </script>
   </div>
 
   <div class="section">
