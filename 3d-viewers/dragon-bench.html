@@ -60,12 +60,21 @@ const mixers = [];
 const actions = [];
 const loader = new GLTFLoader();
 const jobs = [
-  {url:'assets/aetherion-dragon1.glb', x:-1.6, name:'Dragon 1'},
-  {url:'assets/dragon2.glb', x:1.6, name:'Dragon 2'}
+  {url:'aetherion-dragon1-viewer.html', x:-1.6, name:'Dragon 1'},
+  {url:'dragon2-viewer.html', x:1.6, name:'Dragon 2'}
 ];
+function b64ToBuffer(s){
+  const bin = atob(s.replace(/\s+/g,''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+  return bytes.buffer;
+}
 let loaded = 0;
 for (const job of jobs) {
-  loader.load(job.url, gltf => {
+  fetch(job.url).then(r=>r.text()).then(html=>{
+    const doc = new DOMParser().parseFromString(html,'text/html');
+    const data = doc.getElementById('glb-data').textContent;
+    loader.parse(b64ToBuffer(data), '', gltf => {
     const model = gltf.scene;
     model.traverse(o=>{ if(o.isMesh){ o.geometry.computeVertexNormals(); }});
     const box = new THREE.Box3().setFromObject(model);
@@ -83,7 +92,8 @@ for (const job of jobs) {
     if (map.Idle) map.Idle.play();
     loaded++;
     status.textContent = loaded === jobs.length ? 'Both dragons loaded. Drag to spin, pinch to zoom.' : job.name + ' loaded…';
-  }, undefined, err => { status.textContent = 'Could not load ' + job.name + '.'; });
+    }, err => { status.textContent = 'Could not load ' + job.name + '.'; });
+  }).catch(()=>{ status.textContent = 'Could not fetch ' + job.name + '.'; });
 }
 document.querySelectorAll('[data-anim]').forEach(btn=>{
   btn.addEventListener('click', ()=>{
