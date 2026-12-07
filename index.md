@@ -16,6 +16,20 @@ The game itself. A world to explore, creatures to meet, and a dragon or two.
 - Front door: https://crumbsvault.com/crumbs-world/
 - FAQ: https://crumbsvault.com/crumbs-world/faq/
 
+## Shop — Crumbs World Goods
+
+Shirts, merch, and more from the Vault — printed on demand and shipped to you.
+
+- Shop: https://crumbsworldgoods.myshopify.com/
+- Scarlet Knight Tee ($34.99): https://crumbsworldgoods.myshopify.com/products/scarlet-knight-tee-crumbs-world
+
+## Week 1 — Tiles Pack
+
+Week 1 — Tiles Pack, $5.99, live at midnight at crumbsvault.com. First 10 buyers in the first 30 days get Scarlet Knight FREE plus $5.99 credit toward Complete.
+
+- Poster: https://cdn.shopify.com/s/files/1/0797/4915/2867/files/week1-tiles-poster.jpg?v=1796611634
+- Get Tiles ($5.99): https://crumbsworldgoods.myshopify.com/products/crumbs-world-tiles-pack
+
 ## Veli'Thra qo'choH
 
 Reality, rearranged. Veli'Thra is a browser extension that lets you move, resize, recolor, and rename the controls on any website — in your own browser, on your own machine. Your layouts save only to your own computer. Nothing is uploaded, nothing is shared, and the website itself is never changed.
