@@ -28,6 +28,7 @@ Shirts, merch, and more from the Vault — printed on demand and shipped to you.
 Week 1 — Tiles Pack, $5.99, live at midnight at crumbsvault.com. First 10 buyers in the first 30 days get Scarlet Knight FREE plus $5.99 credit toward Complete.
 
 - Poster: https://cdn.shopify.com/s/files/1/0797/4915/2867/files/week1-tiles-poster.jpg?v=1796611634
+- Video: https://cdn.shopify.com/videos/c/vp/a4e7bffc79264c04be2ba1b321ce17d8/a4e7bffc79264c04be2ba1b321ce17d8.HD-720p-1.6Mbps-104160327.mp4
 - Get Tiles ($5.99): https://crumbsworldgoods.myshopify.com/products/crumbs-world-tiles-pack
 
 ## Veli'Thra qo'choH
