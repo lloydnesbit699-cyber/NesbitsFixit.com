@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crumbs Vault Development — Veli'Thra qo'choH, Crumbs World, and more</title>
+<link rel="alternate" type="text/markdown" href="/index.md">
+<link rel="api-catalog" href="/.well-known/api-catalog">
 <meta name="description" content="Crumbs Vault Development — a small independent studio in Moultrie, Georgia. Veli'Thra qo'choH rearranges any website's interface in your own browser. Crumbs World is our game. Come see what we're building.">
 <meta property="og:title" content="Crumbs Vault Development">
 <meta property="og:description" content="Software and games that put you in charge of your own screen — your layout, your rules, your machine.">
@@ -80,6 +82,10 @@
       linear-gradient(90deg, #2a3433, #3d4a48);
     border-bottom: 4px solid #3d4a48;
   }
+  .section-head.shop {
+    background: linear-gradient(90deg, #3d2f10, #6b4d1a);
+    border-bottom: 4px solid #d9a441;
+  }
   .section-desc {
     color: #93aca3;
     font-size: .95rem;
@@ -152,6 +158,10 @@
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a1211'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='%238ff5c3' font-family='sans-serif' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/tour.css">
+<meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.">
+<meta name="agent:endpoint" content="https://crumbsvault.com/.well-known/search?q={query}">
+<meta name="agent:method" content="GET">
+<link rel="ai-catalog" href="/.well-known/ai-catalog.json">
 </head>
 <body>
 <div class="wrap">
@@ -180,6 +190,35 @@
   </div>
 
   <div class="section">
+    <div class="section-head shop" id="tour-shop">Shop &mdash; Crumbs World Goods</div>
+    <p class="section-desc">Shirts, merch, and more from the Vault &mdash; printed on demand and shipped to you.</p>
+    <div class="grid">
+      <a class="pill" href="https://crumbsworldgoods.myshopify.com/">
+        <b>Shop Crumbs World Goods</b>
+        <span>The Scarlet Knight Tee and more.</span>
+      </a>
+      <a class="pill" href="https://crumbsworldgoods.myshopify.com/products/scarlet-knight-tee-crumbs-world">
+        <b>Scarlet Knight Tee &mdash; $34.99</b>
+        <span>Our first shirt, live now.</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head shop" id="tour-week1">Week 1 &mdash; Tiles Pack</div>
+    <p class="section-desc">Week 1 &mdash; Tiles Pack, $5.99, live at midnight at crumbsvault.com. First 10 buyers in the first 30 days get Scarlet Knight FREE plus $5.99 credit toward Complete.</p>
+    <a href="https://crumbsworldgoods.myshopify.com/products/crumbs-world-tiles-pack">
+      <img src="https://cdn.shopify.com/s/files/1/0797/4915/2867/files/week1-tiles-poster.jpg?v=1796611634" alt="Crumbs World Week 1 — Tiles Pack poster: the Scarlet Knight among floating tiles. First 10 buyers only bonus." style="display:block;max-width:100%;height:auto;border-radius:16px;border:1px solid rgba(233,241,236,.15);">
+    </a>
+    <video src="https://cdn.shopify.com/videos/c/vp/a4e7bffc79264c04be2ba1b321ce17d8/a4e7bffc79264c04be2ba1b321ce17d8.HD-720p-1.6Mbps-104160327.mp4" poster="https://cdn.shopify.com/s/files/1/0797/4915/2867/files/week1-tiles-poster.jpg?v=1796611634" muted loop playsinline controls preload="metadata" style="display:block;width:100%;max-width:480px;height:auto;margin:14px auto 0;border-radius:16px;border:1px solid rgba(233,241,236,.15);"></video>
+    <div class="grid" style="margin-top:14px;">
+      <a class="pill" href="https://crumbsworldgoods.myshopify.com/products/crumbs-world-tiles-pack">
+        <b>Get Tiles &mdash; $5.99</b>
+        <span>Week 1 — on the shop now.</span>
+      </a>
+    </div>
+  </div>
+
   <div class="section">
     <div class="section-head purple" id="tour-velithra">Veli&rsquo;Thra qo&rsquo;choH</div>
     <p class="section-desc">Reality, rearranged. Veli&rsquo;Thra is a browser extension that lets you move, resize, recolor, and rename the controls on any website &mdash; in your own browser, on your own machine. Your layouts save only to your own computer. Nothing is uploaded, nothing is shared, and the website itself is never changed.</p>
@@ -204,29 +243,34 @@
         <h3>Free</h3>
         <div class="price">$0</div>
         <p>Save layouts on 1 website, forever.</p>
+        <p><a href="https://chromewebstore.google.com/detail/velithra-qochoh/plfjjlfpcmelagpcmofnhcegbejdbmll">Install free</a></p>
       </div>
       <div class="price-card">
         <h3>Basic</h3>
         <div class="price">$2.99 <small>/ month</small></div>
         <p>Save layouts on 3 websites.</p>
+        <p>Paid plans paused while license delivery is finished.</p>
       </div>
       <div class="price-card">
         <h3>Pro</h3>
         <div class="price">$7.99 <small>/ month</small></div>
         <p>Unlimited websites.</p>
+        <p>Paid plans paused while license delivery is finished.</p>
       </div>
       <div class="price-card">
         <h3>Lifetime</h3>
         <div class="price">$49 <small>one-time</small></div>
         <p>Unlimited websites, forever.</p>
+        <p>Paid plans paused while license delivery is finished.</p>
       </div>
       <div class="price-card">
         <h3>Founder Lifetime</h3>
         <div class="price">$29.99 <small>one-time</small></div>
         <p>Unlimited websites, forever. Available through December 22, 2026.</p>
+        <p>Paid plans paused while license delivery is finished.</p>
       </div>
     </div>
-    <p class="price-note">Veli'Thra is live now &mdash; install it free from the Chrome Web Store and start rearranging. Paid plans open soon.</p>
+    <p class="price-note">Veli'Thra is live now &mdash; install it free from the Chrome Web Store and start rearranging. Paid plans are paused while license delivery is finished.</p>
   </div>
 
     <div class="section-head green" id="tour-showcase">The Showcase</div>
@@ -258,5 +302,6 @@
   </footer>
 </div>
 <script src="/tour.js" defer></script>
+<script src="/webmcp.js" defer></script>
 </body>
 </html>

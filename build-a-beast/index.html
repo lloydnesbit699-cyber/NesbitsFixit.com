@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build-A-Beast — Owner only</title>
+<style>
+html,body{margin:0;padding:0;height:100%;background:#101418;color:#f2f2f2;font-family:-apple-system,system-ui,sans-serif}
+#gate{display:flex;align-items:center;justify-content:center;min-height:100%;text-align:center;padding:24px;box-sizing:border-box}
+#gate h1{font-size:24px;margin:0 0 8px}
+#gate p{color:#b9c0c7;line-height:1.5;margin:0 0 16px}
+#gate a{color:#7cc4ff}
+#app{display:none;height:100%}
+#app iframe{width:100%;height:100%;border:0;display:block}
+</style></head><body>
+<div id="gate"><div>
+<h1 id="gate-title">Checking&hellip;</h1>
+<p id="gate-text">Confirming this is the owner.</p>
+</div></div>
+<div id="app"><iframe id="bab" src="./Build-A-Beast.html" title="Build-A-Beast"></iframe></div>
+<script>
+(function(){
+  var title = document.getElementById("gate-title");
+  var text = document.getElementById("gate-text");
+  function locked(msg){
+    title.textContent = "Owner only";
+    text.innerHTML = msg + ' <a href="https://crumbsvault.com/crumbs-world/">Sign in to the game first</a>.';
+  }
+  fetch("https://hestia.tail1044f8.ts.net/api/auth/me", {credentials: "include"})
+    .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function(me){
+      var owner = !!(me && (me.is_owner === true || (me.me && me.me.is_owner === true) || (me.user && me.user.is_owner === true)));
+      if(owner){
+        document.getElementById("gate").style.display = "none";
+        document.getElementById("app").style.display = "block";
+      } else {
+        locked("This page is for the owner only.");
+      }
+    })
+    .catch(function(){
+      locked("Owner only &mdash; sign in to the game first.");
+    });
+})();
+</script>
+</body></html>

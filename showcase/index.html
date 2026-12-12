@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crumbs Vault Showcase</title>
+<link rel="alternate" type="text/markdown" href="/showcase/index.md">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -130,6 +131,22 @@
         <span>The crystal dragon, rigged and turning.</span>
       </a>
     </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head slate">Verified Viewers</div>
+    <p class="section-desc">Precision-lane proof pieces &mdash; measured, viewer-checked, ready for the games.</p>
+    <div class="grid" id="verified-grid"></div>
+    <script>
+      fetch('/3d-viewers/viewers.json').then(r=>r.json()).then(data=>{
+        const grid=document.getElementById('verified-grid');
+        for(const v of data.verified){
+          const a=document.createElement('a');a.className='pill';a.href=v.viewer;
+          a.innerHTML='<b></b><span></span>';a.querySelector('b').textContent=v.name;a.querySelector('span').textContent=v.note;
+          grid.appendChild(a);
+        }
+      }).catch(()=>{});
+    </script>
   </div>
 
   <div class="section">
